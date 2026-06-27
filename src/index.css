@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Theme Variables
+   ============================================================ */
+:root {
+  /* Dark theme (default) */
+  --bg-primary:          #08090f;
+  --bg-secondary:        #0d111c;
+  --bg-card:             rgba(13, 17, 28, 0.80);
+  --bg-input:            rgba(5, 7, 15, 0.60);
+  --border-subtle:       rgba(255, 255, 255, 0.05);
+  --border-muted:        rgba(255, 255, 255, 0.10);
+  --border-accent:       rgba(59, 130, 246, 0.22);
+  --border-accent-hover: rgba(59, 130, 246, 0.55);
+  --text-primary:        #e2e8f0;
+  --text-secondary:      #8892a4;
+  --text-muted:          #3d4a60;
+  --accent:              #3b82f6;
+  --accent-dim:          rgba(59, 130, 246, 0.12);
+  --accent-glow:         0 0 22px rgba(59, 130, 246, 0.35);
+  --green:               #10b981;
+  --green-dim:           rgba(16, 185, 129, 0.12);
+  --green-border:        rgba(16, 185, 129, 0.25);
+  --green-glow:          0 0 22px rgba(16, 185, 129, 0.35);
+  --red:                 #f43f5e;
+  --red-dim:             rgba(244, 63, 94, 0.12);
+  --red-border:          rgba(244, 63, 94, 0.25);
+  --red-glow:            0 0 22px rgba(244, 63, 94, 0.35);
+  --shadow-card:         0 8px 32px rgba(0, 0, 0, 0.50), 0 1px 0 rgba(255,255,255,0.03) inset;
+  --gradient-bg:         radial-gradient(ellipse at 50% 0%, #0d1a35 0%, #08090f 65%);
+  --chart-grid:          rgba(255, 255, 255, 0.04);
+  --chart-text:          #3d4a60;
+}
+
+[data-theme="light"] {
+  --bg-primary:          #f0f4f9;
+  --bg-secondary:        #e4eaf3;
+  --bg-card:             rgba(255, 255, 255, 0.82);
+  --bg-input:            rgba(235, 240, 248, 0.80);
+  --border-subtle:       rgba(0, 0, 0, 0.06);
+  --border-muted:        rgba(0, 0, 0, 0.11);
+  --border-accent:       rgba(37, 99, 235, 0.22);
+  --border-accent-hover: rgba(37, 99, 235, 0.55);
+  --text-primary:        #0f172a;
+  --text-secondary:      #475569;
+  --text-muted:          #94a3b8;
+  --accent:              #2563eb;
+  --accent-dim:          rgba(37, 99, 235, 0.09);
+  --accent-glow:         0 0 22px rgba(37, 99, 235, 0.20);
+  --green:               #059669;
+  --green-dim:           rgba(5, 150, 105, 0.09);
+  --green-border:        rgba(5, 150, 105, 0.25);
+  --green-glow:          0 0 22px rgba(5, 150, 105, 0.20);
+  --red:                 #e11d48;
+  --red-dim:             rgba(225, 29, 72, 0.09);
+  --red-border:          rgba(225, 29, 72, 0.25);
+  --red-glow:            0 0 22px rgba(225, 29, 72, 0.20);
+  --shadow-card:         0 4px 24px rgba(0, 0, 0, 0.08), 0 1px 0 rgba(255,255,255,0.90) inset;
+  --gradient-bg:         radial-gradient(ellipse at 50% 0%, #d9e8f8 0%, #f0f4f9 65%);
+  --chart-grid:          rgba(0, 0, 0, 0.055);
+  --chart-text:          #94a3b8;
+}
+
+/* ============================================================
+   Base Reset
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--gradient-bg);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  transition: background 0.35s ease, color 0.25s ease;
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pulse-live {
+  0%, 100% { opacity: 1;   transform: scale(1);    }
+  50%       { opacity: 0.4; transform: scale(0.80); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* ============================================================
+   Utility Classes
+   ============================================================ */
+.animate-fade-in-up {
+  animation: fadeInUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-fade-in {
+  animation: fadeIn 0.3s ease both;
+}
+
+/* Glass Card */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.glass-card:hover {
+  border-color: var(--border-muted);
+}
+
+/* Skeleton Loader */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--border-subtle) 25%,
+    var(--border-muted)  50%,
+    var(--border-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* Section Label */
+.section-label {
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* ============================================================
+   Number Input — hide spinners
+   ============================================================ */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ============================================================
+   Scrollbar
+   ============================================================ */
+::-webkit-scrollbar          { width: 4px; height: 4px; }
+::-webkit-scrollbar-track    { background: transparent; }
+::-webkit-scrollbar-thumb    { background: var(--border-muted); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
